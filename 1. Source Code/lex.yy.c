@@ -413,23 +413,51 @@ char *yytext;
 /* Course:  CS-352 Compiler Construction            */
 /* Date:    7 Dec 2026                              */
 /****************************************************/
-#line 16 "TINY.flex"
-#include "globals.h"
-#include "util.h"
-#include "scan.h"
-#include "util.c"
+/* HOW THIS FILE IS ORGANISED                                          */
+/* A flex file has three parts, separated by lines that contain only   */
+/* two percent signs:                                                  */
+/*   Part 1 - definitions: C code to copy, and names for patterns      */
+/*   Part 2 - rules: each pattern, with the C code to run when it      */
+/*            matches the input                                        */
+/*   Part 3 - user code: C functions copied as they are                */
+/* The command  flex TINY.flex  turns this file into lex.yy.c, a C     */
+/* file that contains yylex(): each call of yylex() reads the input    */
+/* and returns the next token.                                         */
+/* ================= PART 1: DEFINITIONS ================= */
+/* Everything between the two percent-brace lines below is C code that */
+/* flex copies unchanged to the top of lex.yy.c.                       */
+#line 31 "TINY.flex"
+#include "globals.h"   /* TokenType: the list of all C-Minus tokens */
+#include "util.h"      /* declares printToken() */
+#include "scan.h"      /* declares getToken(), tokenString and MAXTOKENLEN */
+#include "util.c"      /* printToken() itself, so gcc lex.yy.c builds everything */
 /* the globals declared extern in globals.h live here */
-FILE * source;
-FILE * listing;
-FILE * code;
-int lineno = 0;
-int TraceScan = TRUE;
+FILE * source;         /* not used by the scanner (kept from TINY) */
+FILE * listing;        /* the output file, result.txt */
+FILE * code;           /* not used by the scanner (kept from TINY) */
+int lineno = 0;        /* number of the source line being read */
+int TraceScan = TRUE;  /* TRUE: write every token to result.txt */
 /* lexeme of identifier or reserved word */
-char tokenString[MAXTOKENLEN+1];
+char tokenString[MAXTOKENLEN+1];  /* text of the current token (its lexeme) */
 /* set when a comment reaches end of file, since input() clobbers yytext */
 int unclosedComment = FALSE;
+/* Names for regular expressions. A name is used later as {name}.      */
+/* digit: one character from 0 to 9                                    */
+/* number: one or more digits, such as 7 or 120                        */
+/* letter: one lowercase or uppercase letter                           */
+/* identifier: one or more letters, such as x or gcd (no digits)       */
+/* newline: the end of a line                                          */
+/* whitespace: one or more blanks or tabs                              */
 /* This tells flex to read only one input file */
-#line 433 "lex.yy.c"
+/* ================= PART 2: RULES ================= */
+/* Each line is:  pattern   { C code to run when the pattern matches } */
+/* "return X" ends yylex() and gives back the token X.                 */
+/* When several patterns match, flex follows two rules:                */
+/*   1. it takes the LONGEST match, so <= is one token, not < then =   */
+/*   2. if two matches are equally long, the rule written FIRST wins,  */
+/*      so the keywords are listed before {identifier}: the word while */
+/*      becomes the reserved word WHILE and not an ID                  */
+#line 461 "lex.yy.c"
 
 /* Macros after this point can all be overridden by user definitions in
  * section 1.
@@ -580,10 +608,10 @@ YY_DECL
 	register char *yy_cp, *yy_bp;
 	register int yy_act;
 
-#line 42 "TINY.flex"
+#line 73 "TINY.flex"
 
 
-#line 587 "lex.yy.c"
+#line 615 "lex.yy.c"
 
 	if ( yy_init )
 		{
@@ -668,175 +696,178 @@ do_action:	/* This label is used only to access EOF actions. */
 
 case 1:
 YY_RULE_SETUP
-#line 44 "TINY.flex"
-{return ELSE;}
+#line 75 "TINY.flex"
+{ return ELSE;     /* reserved word else */ }
 	YY_BREAK
 case 2:
 YY_RULE_SETUP
-#line 45 "TINY.flex"
-{return IF;}
+#line 76 "TINY.flex"
+{ return IF;       /* reserved word if */ }
 	YY_BREAK
 case 3:
 YY_RULE_SETUP
-#line 46 "TINY.flex"
-{return INT;}
+#line 77 "TINY.flex"
+{ return INT;      /* reserved word int: integer type */ }
 	YY_BREAK
 case 4:
 YY_RULE_SETUP
-#line 47 "TINY.flex"
-{return RETURN;}
+#line 78 "TINY.flex"
+{ return RETURN;   /* reserved word return */ }
 	YY_BREAK
 case 5:
 YY_RULE_SETUP
-#line 48 "TINY.flex"
-{return VOID;}
+#line 79 "TINY.flex"
+{ return VOID;     /* reserved word void: no type */ }
 	YY_BREAK
 case 6:
 YY_RULE_SETUP
-#line 49 "TINY.flex"
-{return WHILE;}
+#line 80 "TINY.flex"
+{ return WHILE;    /* reserved word while: loop */ }
 	YY_BREAK
 case 7:
 YY_RULE_SETUP
-#line 50 "TINY.flex"
-{return PLUS;}
+#line 81 "TINY.flex"
+{ return PLUS;     /* addition */ }
 	YY_BREAK
 case 8:
 YY_RULE_SETUP
-#line 51 "TINY.flex"
-{return MINUS;}
+#line 82 "TINY.flex"
+{ return MINUS;    /* subtraction */ }
 	YY_BREAK
 case 9:
 YY_RULE_SETUP
-#line 52 "TINY.flex"
-{return TIMES;}
+#line 83 "TINY.flex"
+{ return TIMES;    /* multiplication */ }
 	YY_BREAK
 case 10:
 YY_RULE_SETUP
-#line 53 "TINY.flex"
-{return OVER;}
+#line 84 "TINY.flex"
+{ return OVER;     /* division */ }
 	YY_BREAK
 case 11:
 YY_RULE_SETUP
-#line 54 "TINY.flex"
-{return LT;}
+#line 85 "TINY.flex"
+{ return LT;       /* less than */ }
 	YY_BREAK
 case 12:
 YY_RULE_SETUP
-#line 55 "TINY.flex"
-{return LTE;}
+#line 86 "TINY.flex"
+{ return LTE;      /* less than or equal */ }
 	YY_BREAK
 case 13:
 YY_RULE_SETUP
-#line 56 "TINY.flex"
-{return GT;}
+#line 87 "TINY.flex"
+{ return GT;       /* greater than */ }
 	YY_BREAK
 case 14:
 YY_RULE_SETUP
-#line 57 "TINY.flex"
-{return GTE;}
+#line 88 "TINY.flex"
+{ return GTE;      /* greater than or equal */ }
 	YY_BREAK
 case 15:
 YY_RULE_SETUP
-#line 58 "TINY.flex"
-{return EQ;}
+#line 89 "TINY.flex"
+{ return EQ;       /* equal (comparison) */ }
 	YY_BREAK
 case 16:
 YY_RULE_SETUP
-#line 59 "TINY.flex"
-{return NEQ;}
+#line 90 "TINY.flex"
+{ return NEQ;      /* not equal */ }
 	YY_BREAK
 case 17:
 YY_RULE_SETUP
-#line 60 "TINY.flex"
-{return ASSIGN;}
+#line 91 "TINY.flex"
+{ return ASSIGN;   /* assignment */ }
 	YY_BREAK
 case 18:
 YY_RULE_SETUP
-#line 61 "TINY.flex"
-{return SEMI;}
+#line 92 "TINY.flex"
+{ return SEMI;     /* semicolon: ends a statement */ }
 	YY_BREAK
 case 19:
 YY_RULE_SETUP
-#line 62 "TINY.flex"
-{return COMMA;}
+#line 93 "TINY.flex"
+{ return COMMA;    /* separates parameters and arguments */ }
 	YY_BREAK
 case 20:
 YY_RULE_SETUP
-#line 63 "TINY.flex"
-{return LPAREN;}
+#line 94 "TINY.flex"
+{ return LPAREN;   /* left parenthesis */ }
 	YY_BREAK
 case 21:
 YY_RULE_SETUP
-#line 64 "TINY.flex"
-{return RPAREN;}
+#line 95 "TINY.flex"
+{ return RPAREN;   /* right parenthesis */ }
 	YY_BREAK
 case 22:
 YY_RULE_SETUP
-#line 65 "TINY.flex"
-{return LBRACKET;}
+#line 96 "TINY.flex"
+{ return LBRACKET; /* left square bracket: arrays */ }
 	YY_BREAK
 case 23:
 YY_RULE_SETUP
-#line 66 "TINY.flex"
-{return RBRACKET;}
+#line 97 "TINY.flex"
+{ return RBRACKET; /* right square bracket */ }
 	YY_BREAK
 case 24:
 YY_RULE_SETUP
-#line 67 "TINY.flex"
-{return LBRACE;}
+#line 98 "TINY.flex"
+{ return LBRACE;   /* left curly brace: starts a block */ }
 	YY_BREAK
 case 25:
 YY_RULE_SETUP
-#line 68 "TINY.flex"
-{return RBRACE;}
+#line 99 "TINY.flex"
+{ return RBRACE;   /* right curly brace: ends a block */ }
 	YY_BREAK
 case 26:
 YY_RULE_SETUP
-#line 69 "TINY.flex"
-{return NUM;}
+#line 100 "TINY.flex"
+{ return NUM;      /* a number such as 10 */ }
 	YY_BREAK
 case 27:
 YY_RULE_SETUP
-#line 70 "TINY.flex"
-{return ID;}
+#line 101 "TINY.flex"
+{ return ID;       /* a name such as gcd or x */ }
 	YY_BREAK
 case 28:
 YY_RULE_SETUP
-#line 71 "TINY.flex"
-{lineno++;}
+#line 102 "TINY.flex"
+{ lineno++;        /* count the line; no token is returned */ }
 	YY_BREAK
 case 29:
 YY_RULE_SETUP
-#line 72 "TINY.flex"
-{/* skip whitespace */}
+#line 103 "TINY.flex"
+{ /* skip whitespace: no token is returned */ }
 	YY_BREAK
 case 30:
 YY_RULE_SETUP
-#line 73 "TINY.flex"
+#line 104 "TINY.flex"
 { /* C-Minus comment: skip until the closing star-slash */
+                  /* c is the character just read, prev the one before it */
                   int c, prev = 0;
                   for (;;)
-                  { c = input();
+                  { c = input();          /* read the next character */
                     if (c == EOF || c == 0)
+                    /* end of file before the comment was closed */
                     { unclosedComment = TRUE; return ERROR; }
-                    if (c == '\n') lineno++;
-                    if (prev == '*' && c == '/') break;
+                    if (c == '\n') lineno++;  /* comments can span lines */
+                    if (prev == '*' && c == '/') break;  /* comment closed */
                     prev = c;
                   }
+                  /* no token is returned: yylex() goes on with the next one */
                 }
 	YY_BREAK
 case 31:
 YY_RULE_SETUP
-#line 84 "TINY.flex"
-{return ERROR;}
+#line 118 "TINY.flex"
+{ return ERROR;    /* any other character, such as @ */ }
 	YY_BREAK
 case 32:
 YY_RULE_SETUP
-#line 86 "TINY.flex"
+#line 120 "TINY.flex"
 ECHO;
 	YY_BREAK
-#line 840 "lex.yy.c"
+#line 871 "lex.yy.c"
 case YY_STATE_EOF(INITIAL):
 	yyterminate();
 
@@ -1722,41 +1753,49 @@ int main()
 	return 0;
 	}
 #endif
-#line 86 "TINY.flex"
+#line 120 "TINY.flex"
 
 
+/* ================= PART 3: USER CODE ================= */
+
+/* getToken() returns the next token of the source program.            */
+/* On its first call it opens the input file tiny.txt and the output   */
+/* file result.txt. Each call gets one token from yylex(), saves its   */
+/* text in tokenString and writes the line number and the token to     */
+/* result.txt.                                                         */
 TokenType getToken(void)
-{ static int firstTime = TRUE;
+{ static int firstTime = TRUE;  /* static: keeps its value between calls */
   TokenType currentToken;
   if (firstTime)
   { firstTime = FALSE;
-    lineno++;
-    yyin = fopen("tiny.txt", "r");
+    lineno++;                          /* the first line is line 1 */
+    yyin = fopen("tiny.txt", "r");     /* yyin: the file flex reads from */
     if (yyin == NULL)
     { printf("cannot open tiny.txt\n");
       exit(1);
     }
-    yyout = fopen("result.txt","w+");
-    listing = yyout;
+    yyout = fopen("result.txt","w+");  /* w+: create or overwrite result.txt */
+    listing = yyout;                   /* printToken() writes to listing */
     fprintf(listing,"Tokens:\n");
   }
-  currentToken = yylex();
+  currentToken = yylex();              /* run the rules to get one token */
+  /* yytext holds the matched characters (the lexeme) */
   strncpy(tokenString, unclosedComment ? "unclosed comment" : yytext, MAXTOKENLEN);
   unclosedComment = FALSE;
   if (TraceScan)
-  { fprintf(listing,"\t%d: ",lineno);
-    printToken(currentToken,tokenString);
+  { fprintf(listing,"\t%d: ",lineno);  /* line number of the token */
+    printToken(currentToken,tokenString);  /* the token itself (util.c) */
   }
   return currentToken;
 }
 
 /* reads tiny.txt (C-Minus source) and writes the token stream to result.txt */
 int main(void)
-{ int count = 0;
+{ int count = 0;                       /* number of tokens found */
   printf("C-Minus scanner: reading tiny.txt\n");
-  while (getToken() != ENDFILE)
+  while (getToken() != ENDFILE)        /* ENDFILE: the end of tiny.txt */
     count++;
-  fclose(listing);
+  fclose(listing);                     /* save result.txt */
   printf("%d tokens written to result.txt\n", count);
   return 0;
 }
